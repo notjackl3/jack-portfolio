@@ -57,3 +57,36 @@
 
   .note-col { justify-content: flex-start; }
 }
+
+/* The same highlighter stroke as the work page's words, drawn in left to
+   right once the page has loaded, and left on. Used on the landing page
+   and the hackathons lede. */
+.hl {
+  position: relative;
+  isolation: isolate;
+  color: inherit;
+  background: none;
+}
+
+.hl::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.08em;
+  right: -0.08em;
+  top: 46%;
+  bottom: 8%;
+  background: rgba(238, 206, 98, 0.42);
+  border-radius: 0.12em 0.2em 0.14em 0.18em;
+  transform-origin: left center;
+  animation: hl-draw 620ms var(--ease) var(--d, 0ms) backwards;
+}
+
+@keyframes hl-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Held at the start while the boot dissolve covers the page, so the stroke
+   is drawn where it can be seen rather than finished underneath. */
+.v5-boot .hl::before { animation-play-state: paused; }

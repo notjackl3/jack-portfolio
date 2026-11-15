@@ -59,6 +59,24 @@
 
 .proj[data-open='true'] .proj-body { grid-template-rows: 1fr; }
 
+/* An open entry keeps the hover wash across its whole drawer, head and
+   body together, until it is closed again. The two side shadows carry the
+   wash the same 12px past the column that the head bleeds, without
+   doubling it under the head the way padding plus a negative margin would. */
+.proj {
+  transition:
+    background-color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease);
+}
+
+.proj[data-open='true'] {
+  background: var(--tint);
+  box-shadow: -12px 0 0 var(--tint), 12px 0 0 var(--tint);
+}
+
+/* Already washed, so the head doesn't stack a second layer on hover. */
+.proj[data-open='true'] .proj-head:hover { background: transparent; }
+
 .proj-body > div { overflow: hidden; min-height: 0; }
 
 .proj-body-inner {

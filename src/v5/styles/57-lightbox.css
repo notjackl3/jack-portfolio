@@ -1,6 +1,6 @@
 /* ── the trigger ────────────────────────────────────────────────────
    The one control inside a blog entry or a hackathon write-up, so it is an
-   actual button: a pill with an outline, on its own line under the text.
+   actual button: a square-cornered outline, on its own line under the text.
    Quiet enough for the page, solid enough to be found. */
 
 .photos-btn {
@@ -10,7 +10,7 @@
   margin-top: 11px;
   padding: 7px 14px 7px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 14px;
   color: var(--muted);
   background: var(--bg);
@@ -39,22 +39,23 @@
 
 .photos-btn:active { transform: none; }
 
-/* The photo gallery for one blog entry, over the page. A mosaic rather
-   than a uniform grid: each photo takes columns according to its shape. */
+/* The photos for one entry, popped up over the page. No sheet, no header:
+   just the pictures side by side, with the page behind them dimmed and
+   softly blurred so they stand forward without a full-screen backdrop. */
 
 .lb {
   position: fixed;
   inset: 0;
   z-index: 60;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding: 40px 24px;
+  padding: 56px 32px;
   overflow-y: auto;
-  /* Warm, not black — the page underneath is paper, and a hard scrim
-     against it reads as a different site. */
-  background: rgba(42, 40, 36, 0.42);
-  backdrop-filter: blur(3px);
+  /* Warm and light — enough to push the page back, not enough to hide it. */
+  background: rgba(42, 40, 36, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   animation: lb-in 180ms var(--ease) both;
 }
 
@@ -63,70 +64,74 @@
   to { opacity: 1; }
 }
 
-.lb-panel {
-  width: 100%;
-  max-width: 940px;
-  margin: auto;
-  padding: 20px;
-  background: var(--bg);
-  box-shadow:
-    0 2px 6px rgba(44, 43, 40, 0.1),
-    0 30px 70px rgba(44, 43, 40, 0.22);
-  animation: lb-rise 220ms var(--ease) both;
-}
-
-@keyframes lb-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
-.lb-head {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  margin-bottom: 16px;
-}
-
-.lb-title {
-  flex: 1;
-  min-width: 0;
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
 .lb-close {
-  flex: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   color: var(--muted);
-  transition: color var(--t) var(--ease), background-color var(--t) var(--ease);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 
-.lb-close:hover { color: var(--text); background: rgba(44, 43, 40, 0.06); }
+.lb-close:hover { color: var(--text); border-color: var(--muted); }
 
-/* A justified gallery: each row is scaled so it ends flush with both
-   edges, which keeps every gap identical and leaves no holes punched
-   through the grid. Within a row the widths are proportional to the
-   photos' own ratios, so their heights come out equal.
-   `--r` is the photo's width/height, set per item. */
+/* A clump of photos with one even gap between them. Rows are justified on
+   the photos' own ratios (`--r`, width/height, set per item), so heights
+   match within a row and every row ends flush. Hovering one grows it a
+   little and pushes the rest away from it (`--px`, `--py`, set from
+   Lightbox.jsx); it is allowed to overlap its neighbours as it grows. */
 .lb-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  width: 100%;
+  max-width: 660px;
+  margin: auto;
 }
 
 .lb-item {
+  position: relative;
   margin: 0;
   overflow: hidden;
   background: var(--line);
   min-width: 0;
-  /* Grow in proportion to the ratio, starting from a ~170px-tall row. */
-  flex: var(--r) 1 calc(var(--r) * 170px);
+  /* Grow in proportion to the ratio, starting from a ~140px-tall row. */
+  flex: var(--r) 1 calc(var(--r) * 140px);
   aspect-ratio: var(--r);
+  /* The push uses the individual `translate`/`scale` properties, leaving
+     `transform` free for the entrance animation so the two never fight. */
+  translate: var(--px, 0px) var(--py, 0px);
+  box-shadow:
+    0 1px 2px rgba(44, 43, 40, 0.08),
+    0 8px 20px rgba(44, 43, 40, 0.12),
+    0 20px 44px rgba(44, 43, 40, 0.14);
+  transition:
+    translate 280ms var(--ease),
+    scale 280ms var(--ease),
+    box-shadow 280ms var(--ease);
+  /* Each photo pops in a beat after the one before it. `backwards`, so
+     once it has landed the animation lets go of `transform`. */
+  animation: lb-pop 260ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.lb-item:hover {
+  z-index: 2;
+  scale: 1.08;
+  box-shadow:
+    0 2px 4px rgba(44, 43, 40, 0.08),
+    0 14px 30px rgba(44, 43, 40, 0.16),
+    0 34px 70px rgba(44, 43, 40, 0.2);
+}
+
+@keyframes lb-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 /* A last row with one or two photos would stretch them far past the rest.
@@ -145,11 +150,14 @@
   object-fit: cover;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .lb, .lb-item { animation: none; }
+}
+
 @media (max-width: 760px) {
-  /* A little more air down the sides of the sheet on a phone. */
-  .lb { padding: 18px 20px; }
-  .lb-panel { padding: 14px; }
+  .lb { padding: 60px 16px 24px; }
   /* Shorter rows, so two photos still fit across rather than one. */
-  .lb-item { flex-basis: calc(var(--r) * 110px); }
-  .lb-grid { gap: 6px; }
+  .lb-item { flex-basis: calc(var(--r) * 90px); }
+  .lb-grid { gap: 4px; }
+  .lb-item:hover { scale: 1.04; }
 }

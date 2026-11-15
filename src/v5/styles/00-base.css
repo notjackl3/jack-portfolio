@@ -99,6 +99,8 @@ button {
 .v5-footer {
   padding-top: 64px;
   padding-bottom: 48px;
+  /* Holds the line height the word used to, so the gap stays the same. */
+  min-height: calc(64px + 48px + 1.5em);
   font-size: 13.5px;
   color: var(--faint);
 }

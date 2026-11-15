@@ -11,17 +11,9 @@
   color: var(--muted);
 }
 
-/* ── Others: how to reach me, then the blogs ── */
-
-/* Each filter carries how many posts it holds, small and raised, the way
-   a footnote sits on a word. */
-.filter-count {
-  margin-left: 2px;
-  font-size: 10.5px;
-  color: var(--faint);
-  vertical-align: 0.6em;
-  line-height: 0;
+/* The email addresses wear the highlighter stroke (see 20-home.css) instead
+   of a link underline, so there is no underline on hover either. */
+.hl-mail {
+  color: var(--text);
+  text-decoration: none;
 }
-
-.filter[aria-pressed='true'] .filter-count { color: var(--muted); }
-

@@ -52,6 +52,11 @@ const TARGETS = [
   // line. Ahead of `.post` so it answers for itself rather than deferring
   // to the entry around it.
   { sel: '.photos-btn', state: 'pill' },
+  // The write-up inside an open entry is a passage to read, so it gets the
+  // caret like any other prose — ahead of `.post`, which would otherwise box
+  // the whole entry under every line of it. Only on the words themselves
+  // (the `text` state checks that); the gaps around them still box the entry.
+  { sel: '.post[data-open="true"] .post-body :is(p, li)', state: 'text' },
   { sel: '.post', state: 'row' },
   // An open blog entry is one object: the headline, the photos and the
   // write-up. Pointing at the headline wraps the whole entry rather than
@@ -153,12 +158,9 @@ const DAMP = {
 // goes.
 const LATCH = {
   frame: { link: [16, 12], row: [24, 0], zoom: [16, 12], anchor: [10, 6], pill: [0, 0] },
-  // The square never changes shape, only size, so it cannot take a pill's
-  // outline the way the ring does — a square drawn exactly on a stadium is
-  // two different shapes sharing an edge. It wraps the button instead, with
-  // enough room that it reads as a box holding a pill rather than a failed
-  // attempt at being one.
-  square: { link: [18, 12], row: [24, 0], anchor: [9, 7], zoom: [14, 14], pill: [11, 9] },
+  // The photos button is square-cornered, so the square can land exactly on
+  // its border just as the ring does.
+  square: { link: [18, 12], row: [24, 0], anchor: [9, 7], zoom: [14, 14], pill: [0, 0] },
   // `dotted` is the ring with a different stroke, so it wants the ring's
   // pads exactly. Anything else and the two would answer the same button at
   // two different sizes, which is the one thing they must not do.
@@ -169,8 +171,8 @@ const LATCH = {
   // divider lines and the box is meant to sit on them, while the left and
   // right want air so the text isn't pressed against the border.
   // A pill is not wrapped at all: the ring takes the button's own outline,
-  // to the pixel. Any pad and you get two stadiums a few px apart, which
-  // reads as a box around a pill rather than the pointer having become it.
+  // to the pixel. Any pad and you get two boxes a few px apart, which reads
+  // as a box around the button rather than the pointer having become it.
   ring: { link: [18, 12], row: [24, 0], anchor: [9, 7], zoom: [14, 14], pill: [0, 0] },
 };
 

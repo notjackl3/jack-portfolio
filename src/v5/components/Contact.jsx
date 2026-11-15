@@ -19,15 +19,15 @@ export const ContactBody = ({ className = 'contact rise' }) => {
     <section className={className}>
       <p style={{ marginTop: 14 }}>
         reach me at{' '}
-        <a className="link" href="mailto:huuanducle@gmail.com">
+        <a className="hl hl-mail" href="mailto:huuanducle@gmail.com" style={{ '--d': '250ms' }}>
           huuanducle@gmail.com
         </a>{' '}
         for work,{' '}
-        <a className="link" href="mailto:jack.le@mail.utoronto.ca">
+        <a className="hl hl-mail" href="mailto:jack.le@mail.utoronto.ca" style={{ '--d': '650ms' }}>
           jack.le@mail.utoronto.ca
         </a>{' '}
         for school, and{' '}
-        <a className="link" href="mailto:jackl32482005@gmail.com">
+        <a className="hl hl-mail" href="mailto:jackl32482005@gmail.com" style={{ '--d': '1050ms' }}>
           jackl32482005@gmail.com
         </a>{' '}
         for anything else.

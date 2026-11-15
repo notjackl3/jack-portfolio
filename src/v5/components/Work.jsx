@@ -7,10 +7,14 @@ import Projects from './Projects';
 // Roles where the job was putting a room together — hackathons, keynotes,
 // a mansion full of builders. The data has no "events" type (it predates
 // this page and is shared with archived v4), so the split is kept here.
-const EVENT_IDS = new Set([28, 18, 25, 15, 11, 9, 14, 12]);
+// Listed in this order: SOON first, then the AI Fellowship chapter, then
+// the rest.
+const EVENT_ORDER = [18, 25, 28, 24, 15, 11, 9, 14, 12];
+const EVENT_IDS = new Set(EVENT_ORDER);
 
 const isEngineering = (e) => e.type === 'swe';
 const isEvent = (e) => EVENT_IDS.has(e.id);
+const byEventOrder = (a, b) => EVENT_ORDER.indexOf(a.id) - EVENT_ORDER.indexOf(b.id);
 
 // `phrase` is how the option reads inside the sentence; `heading` is what
 // the list below it is called once it is open.
@@ -25,7 +29,7 @@ const AREAS = [
     id: 'events',
     phrase: 'planning events',
     heading: 'events planning',
-    roles: experiences.filter(isEvent),
+    roles: experiences.filter(isEvent).sort(byEventOrder),
   },
   {
     id: 'others',

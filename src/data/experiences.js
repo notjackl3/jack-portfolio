@@ -6,15 +6,15 @@ export const experiences = [
     position: "Hackathon Host",
     type: "volunteer",
     duration: "November 2026 - December 2026",
-    description: "🏆 Giving out $25,000 cash prizes to hackers"
+    description: "🏆 Drive marketing, gather talent, gift $25,000 in prizes"
   },
   {
     id: 25,
     company: "The AI Fellowship",
-    position: "Toronto Chapter Leader",
+    position: "Leader",
     type: "volunteer",
     duration: "June 2026 - Present",
-    description: "🇨🇦 Bringing AI to people"
+    description: "🇨🇦 Introduce AI to people in Toronto"
   },
   {
     id: 27,
@@ -22,7 +22,7 @@ export const experiences = [
     position: "Software Engineer Intern",
     type: "swe",
     duration: "September 2026 - Present",
-    description: "⚙️ Part-time, building platform core services"
+    description: "⚙️ Part-time, build platform core services"
   },
   {
     id: 23,
@@ -30,7 +30,7 @@ export const experiences = [
     position: "Founding Software Engineer",
     type: "swe",
     duration: "May 2026 - Present",
-    description: "⚡ Contract, connecting energy professionals across Europe"
+    description: "⚡ Contract, connect energy professionals across Europe"
   },
   {
     id: 24,
@@ -38,7 +38,7 @@ export const experiences = [
     position: "Vice President of Tech",
     type: "volunteer",
     duration: "April 2026 - Present",
-    description: "💼 Leading tech initiatives for the UTM Fintech Association"
+    description: "💼 Lead tech initiatives, manage the tech team"
   },
   {
     id: 18,
@@ -55,7 +55,7 @@ export const experiences = [
     position: "AI/ML Engineer Intern",
     type: "swe",
     duration: "June 2026 - August 2026",
-    description: "🛠️ Optimizing AI pipelines and agent harness"
+    description: "🛠️ Optimized AI pipelines and agent harness"
   },
   // The summer internship. The part-time role above (id 27) is the same
   // company picked back up in September, on different work — two rows on
@@ -66,7 +66,7 @@ export const experiences = [
     position: "Software Engineer Intern",
     type: "swe",
     duration: "May 2026 - August 2026",
-    description: "🤖 Build custom ai features for fortune 500 clients"
+    description: "🤖 Built custom ai features for fortune 500 clients"
   },
   {
     id: 21,
@@ -74,7 +74,7 @@ export const experiences = [
     position: "Infrastructure Engineer",
     type: "swe",
     duration: "January 2026 - April 2026",
-    description: "🚧 Manage VMs for LLM models"
+    description: "🚧 Managed VMs for LLM models"
   },
   {
     id: 17,
@@ -82,7 +82,7 @@ export const experiences = [
     position: "Research Assistant",
     type: "swe",
     duration: "September 2025 - April 2026",
-    description: "🔎 Work on an educational AI tool, read a bunch of papers"
+    description: "🔎 Worked on an educational AI tool, read a bunch of papers"
   },
   {
     id: 13,
@@ -90,7 +90,7 @@ export const experiences = [
     position: "Tech Support Assistant",
     type: "work",
     duration: "August 2025 - March 2026",
-    description: "⚙️ Make sure technologies are accessible, meet AODA accessibility standards"
+    description: "⚙️ Made sure technologies are accessible, met AODA accessibility standards"
   },
   {
     id: 9,
@@ -98,7 +98,7 @@ export const experiences = [
     position: "Vice President of Tech",
     type: "volunteer",
     duration: "May 2025 - April 2026",
-    description: "🧠 Producing events and hands-on workshops"
+    description: "🧠 Produced events and hands-on workshops"
   },
   {
     id: 19,
@@ -106,7 +106,7 @@ export const experiences = [
     position: "Software Engineer",
     type: "swe",
     duration: "January 2026 - April 2026",
-    description: "💬 Create a live-chat app for potentially 80,000 students"
+    description: "💬 Created a live-chat app for potentially 80,000 students"
   },
   {
     id: 16,
@@ -114,7 +114,7 @@ export const experiences = [
     position: "Software Tech Lead",
     type: "swe",
     duration: "August 2025 - April 2026",
-    description: "🛠️ Lead a software team to build a project for Toronto Rape Crisis Center"
+    description: "🛠️ Led a software team to build a project for Toronto Rape Crisis Center"
   },
   {
     id: 15,
@@ -122,7 +122,7 @@ export const experiences = [
     position: "Director of Operations",
     type: "volunteer",
     duration: "August 2025 - March 2026",
-    description: "🤖 Organizing Canada's largest AI hackathon"
+    description: "🤖 Organized Canada's largest AI hackathon"
   },
   {
     id: 14,
@@ -130,7 +130,7 @@ export const experiences = [
     position: "Tech Associate",
     type: "volunteer",
     duration: "August 2025 - April 2026",
-    description: "💰 Hosting info sessions and speaker keynotes"
+    description: "💰 Hosted info sessions and speaker keynotes"
   },
   {
     id: 12,

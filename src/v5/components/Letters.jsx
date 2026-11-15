@@ -19,11 +19,6 @@ const FILTERS = [
 
 const inFilter = (entry, f) => f === 'all' || entry.category === f;
 
-// How many posts each filter holds, worked out once — the data is static.
-const COUNTS = Object.fromEntries(
-  FILTERS.map((f) => [f.id, blog.filter((entry) => inFilter(entry, f.id)).length])
-);
-
 const Letters = ({ toContact = false }) => {
   const [filter, setFilter] = useState('all');
   const contactRef = useRef(null);
@@ -55,7 +50,7 @@ const Letters = ({ toContact = false }) => {
 
       <section className="block blogs rise" style={{ '--d': '120ms' }}>
         <h2>blogs</h2>
-        <div className="filters counted">
+        <div className="filters">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -65,7 +60,6 @@ const Letters = ({ toContact = false }) => {
               onClick={() => setFilter(f.id)}
             >
               {f.label}
-              <sup className="filter-count">{COUNTS[f.id]}</sup>
             </button>
           ))}
         </div>

@@ -89,11 +89,11 @@ const Streak = () => {
     <div className="wrap">
       <section className="hack-lede rise">
         <p>
-          fifteen hackathons, twelve weekends straight. i competed in 12 and won 7,
+          <mark className="hl" style={{ '--d': '250ms' }}>fifteen hackathons</mark>,{' '}
+          <mark className="hl" style={{ '--d': '650ms' }}>twelve weekends straight</mark>. i competed in 12 and won 7,
           organized 1, judged 1, and founded 1. over 14 side projects in 3 months. the
           craziest and busiest school semester of my life.
         </p>
-        <p>all fifteen are below, in order. open one for the weekend and the photos i kept.</p>
       </section>
 
       <section className="rise" style={{ '--d': '120ms' }}>
@@ -104,7 +104,7 @@ const Streak = () => {
           prose and a gap apart, so the twelve weekends stay one block. */}
       <section className="hack-rest rise" style={{ '--d': '160ms' }}>
         <p className="hack-rest-note">
-          the ones either side of the streak, before it started, and everything since.
+          other hackathons i have been to.
         </p>
         <Posts entries={rest} variant="hack" />
       </section>

@@ -16,9 +16,12 @@ const Home = ({ noteStyle, hand }) => (
   <div className="wrap">
     <section className="intro rise" id="intro" data-rail-target>
       <h1>Jack Le</h1>
-      <p>i'm a fullstack engineer, studying at the University of Toronto.</p>
       <p>
-        i've been to 22 hackathons in 2026, 15 of them in a row. this summer i work three
+        i'm a <mark className="hl" style={{ '--d': '250ms' }}>fullstack engineer</mark>, studying at the{' '}
+        <mark className="hl" style={{ '--d': '650ms' }}>University of Toronto</mark>.
+      </p>
+      <p>
+        i've been to 23 hackathons in 2026, 15 of them in a row. this summer i work three
         software jobs: the 9-5, the 5-9, and the weekend. always seeking new opportunities.
       </p>
 

@@ -3,6 +3,7 @@ import { projects } from '../../data/projects';
 import { lowerNote, lowerProse, plain } from '../text';
 import Preview from './Preview';
 import FilterSentence from './FilterSentence';
+import { useClickAway } from '../useClickAway';
 
 // Titles in the data carry their own suffix ("| Hack The 6ix, Winner 🏆").
 // Split it so the row stays short and the note sits on the right. The name is
@@ -65,6 +66,10 @@ const Projects = () => {
   const onLeave = () => {
     setPreviewId(null);
   };
+
+  // A click anywhere outside the open row closes it.
+  const closeOpen = useCallback(() => setOpenId(null), []);
+  useClickAway(listRef, openId !== null, closeOpen, { row: '.proj', head: '.proj-head' });
 
   const shown = useMemo(() => (filter ? projects.filter((p) => matches(p, filter)) : []), [filter]);
 

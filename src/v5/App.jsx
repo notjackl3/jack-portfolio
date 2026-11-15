@@ -5,7 +5,6 @@ import Boot from './components/Boot';
 import Rail from './components/Rail';
 import FxPanel from './components/FxPanel';
 import Cursor, { POINTERS } from './components/Cursor';
-import CursorBed from './cursor-bed/CursorBed';
 import { DEFAULT_HAND } from './hands';
 import Home from './components/Home';
 import Projects from './components/Projects';
@@ -30,7 +29,6 @@ import './styles/90-rail.css';
 import './styles/95-fx.css';
 import './styles/96-cursor.css';
 import './styles/97-notes.css';
-import './styles/98-bed.css';
 
 const TABS = [
   { id: 'home', label: 'home' },
@@ -163,7 +161,6 @@ function App() {
         tabs={TABS}
         activeTab={FOLDED[activeTab] || activeTab}
         onNavigate={navigate}
-        aside={<CursorBed pointer={pointer} onEquip={changePointer} />}
       />
 
       {/* Keyed on the tab so each panel plays its entrance once. */}
@@ -176,7 +173,8 @@ function App() {
           own DOM writes would trigger the re-measure observer. */}
       <Rail resetKey={activeTab} />
 
-      <footer className="v5-footer wrap">Toronto</footer>
+      {/* Empty now — kept only for the breathing room under each page. */}
+      <footer className="v5-footer wrap" aria-hidden="true" />
 
       {/* Home only. It is a note left on the front of the site, and on a
           page of projects or writing it would be one more thing competing

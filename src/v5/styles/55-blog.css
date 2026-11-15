@@ -54,6 +54,28 @@
 
 .post[data-open='true'] .post-body { grid-template-rows: 1fr; }
 
+/* An open entry keeps the hover wash across its whole drawer, head and
+   body together, until it is closed again. The two side shadows carry the
+   wash the same 12px past the column that the head bleeds, without
+   doubling it under the head the way padding plus a negative margin would. */
+.post {
+  /* Also carries the scroll reveal's opacity and transform — a second
+     `transition` declaration would replace `.reveal`'s, not add to it. */
+  transition:
+    background-color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease),
+    opacity var(--t-slow) var(--ease) var(--d, 0ms),
+    transform var(--t-slow) var(--ease) var(--d, 0ms);
+}
+
+.post[data-open='true'] {
+  background: var(--tint);
+  box-shadow: -12px 0 0 var(--tint), 12px 0 0 var(--tint);
+}
+
+/* Already washed, so the head doesn't stack a second layer on hover. */
+.post[data-open='true'] .post-head:hover { background: transparent; }
+
 .post-body > div { overflow: hidden; min-height: 0; }
 
 .post-body-inner {

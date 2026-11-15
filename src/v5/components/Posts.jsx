@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { lowerProse, plain } from '../text';
 import Lightbox from './Lightbox';
+import { useReveal } from '../useReveal';
+import { useClickAway } from '../useClickAway';
 
 // The list of write-ups, as headlines that open one at a time. The blog uses
 // it for Jack's LinkedIn posts; the hackathons tab uses it twice, once for
@@ -34,20 +36,24 @@ const group = (body) =>
 const Posts = ({ entries, variant }) => {
   const [openKey, setOpenKey] = useState(null);
   const [gallery, setGallery] = useState(null);
+  // Each entry fades up as it scrolls into view, in either direction.
+  const listRef = useReveal([], { repeat: true });
+  // A click anywhere outside the open entry closes it.
+  const closeOpen = useCallback(() => setOpenKey(null), []);
+  useClickAway(listRef, openKey !== null && !gallery, closeOpen, { row: '.post', head: '.post-head' });
 
   return (
-    <>
-      {entries.map((entry, i) => {
+    <div ref={listRef}>
+      {entries.map((entry) => {
         const open = openKey === entry.key;
         const photos = entry.images || [];
         return (
           <article
-            className={`post rise${variant ? ` post--${variant}` : ''}`}
+            className={`post reveal${variant ? ` post--${variant}` : ''}`}
             id={entry.id}
             key={entry.key}
             data-open={open ? 'true' : 'false'}
             data-rail-target
-            style={{ '--d': `${Math.min(i, 12) * 22}ms` }}
           >
             <button
               type="button"
@@ -108,7 +114,7 @@ const Posts = ({ entries, variant }) => {
       {gallery ? (
         <Lightbox title={gallery.title} images={gallery.images} onClose={() => setGallery(null)} />
       ) : null}
-    </>
+    </div>
   );
 };
 

@@ -56,6 +56,27 @@ const lowerGeneric = (text) => {
     .replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
 };
 
+// Places read as ordinary words when they stand alone — "people in toronto",
+// "across europe" — but keep their capital inside a name: "University of
+// Toronto", "Hack Canada", "Toronto Tech Week", "City of Kingston". A place
+// counts as part of a name when a capitalised word sits right next to it, or
+// when it follows "of" that follows one.
+const PLACES = /\b(Toronto|Kingston|Waterloo|Vancouver|Ottawa|Mississauga|Canada|Europe|Vietnam)\b/g;
+const CAP = /^[A-Z]/;
+
+const lowerPlaces = (text) =>
+  text.replace(PLACES, (word, _w, at, all) => {
+    const before = all.slice(0, at).match(/([A-Za-z][\w'’.]*)\s+(?:(of)\s+)?$/);
+    const after = all.slice(at + word.length).match(/^(?:['’]s)?\s+([A-Za-z])/);
+    if (before && !before[2] && CAP.test(before[1])) return word;
+    if (before && before[2]) {
+      const prior = all.slice(0, at).match(/([A-Za-z][\w'’.]*)\s+of\s+$/);
+      if (prior && CAP.test(prior[1])) return word;
+    }
+    if (after && CAP.test(after[1])) return word;
+    return word.toLowerCase();
+  });
+
 // Sentences: the opening letter, the pronoun and the generic acronyms are
 // formality. Every other capital is mid-sentence, which in this prose means
 // it is a name.
@@ -71,7 +92,8 @@ export const lowerProse = (value) =>
     )
     // The pronoun only: "I" before a colon or a capital is something else,
     // like the "Vol. I" in an event's name.
-    .replace(/\bI\b(?=['’]|\s+[a-z]|[,.!?](?:\s|$))/g, 'i');
+    .replace(/\bI\b(?=['’]|\s+[a-z]|[,.!?](?:\s|$))/g, 'i')
+    .replace(/[^]*/, lowerPlaces);
 
 // Job titles, headings, nav items, filters: no names in them beyond the
 // occasional place, so these go all the way down.
