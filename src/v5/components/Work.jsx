@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { experiences } from '../../data/experiences';
 import { lowerDuration, lowerProse, lowerTitle, plain } from '../text';
 import CompanyMark from './CompanyMark';
-import Projects from './Projects';
 
 // Roles where the job was putting a room together — hackathons, keynotes,
 // a mansion full of builders. The data has no "events" type (it predates
@@ -120,14 +119,6 @@ const Work = () => {
               <Roles roles={area.roles} />
             </section>
           </div>
-          {area.id === 'engineering' ? (
-            <div className="block">
-              <div className="wrap">
-                <h2>projects</h2>
-              </div>
-              <Projects />
-            </div>
-          ) : null}
         </div>
       ) : null}
     </>

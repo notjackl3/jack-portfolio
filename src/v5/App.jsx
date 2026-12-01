@@ -33,13 +33,14 @@ import './styles/97-notes.css';
 const TABS = [
   { id: 'home', label: 'home' },
   { id: 'work', label: 'work' },
+  { id: 'projects', label: 'projects' },
   { id: 'hackathons', label: 'competitions' },
   { id: 'others', label: 'others' },
 ];
 
-// Pages that left the nav but still answer their old links: projects and
-// experience live under `work` now, blog and contact under `others`.
-const FOLDED = { projects: 'work', experience: 'work', blog: 'others', contact: 'others' };
+// Pages that left the nav but still answer their old links: experience
+// lives under `work` now, blog and contact under `others`.
+const FOLDED = { experience: 'work', blog: 'others', contact: 'others' };
 const TAB_IDS = [...TABS.map((t) => t.id), ...Object.keys(FOLDED)];
 
 // The tab lives in the hash, which is path-independent — it survived v5

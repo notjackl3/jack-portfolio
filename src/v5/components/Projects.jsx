@@ -85,8 +85,9 @@ const Projects = () => {
         >
           {(w) => (
             <>
-              show me {w('all', 'everything i built')}, or just the {w('hackathon', 'hackathon builds')},{' '}
-              the {w('personal', 'personal projects')} or the {w('school', 'school work')}.
+              some of these were built in a weekend at {w('hackathon', 'hackathons')}, some{' '}
+              {w('personal', 'on my own time')}, some {w('school', 'for class')}, and you can always{' '}
+              {w('all', 'see all of them')}.
             </>
           )}
         </FilterSentence>
