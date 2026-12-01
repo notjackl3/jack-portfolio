@@ -86,8 +86,7 @@ const Projects = () => {
           {(w) => (
             <>
               some of these were built in a weekend at {w('hackathon', 'hackathons')}, some{' '}
-              {w('personal', 'on my own time')}, some {w('school', 'for class')}, and you can always{' '}
-              {w('all', 'see all of them')}.
+              {w('personal', 'on my own time')}, and some {w('school', 'for class')}.
             </>
           )}
         </FilterSentence>
