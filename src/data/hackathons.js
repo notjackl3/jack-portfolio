@@ -17,7 +17,7 @@ import uofthacks06 from '../assets/hackathons/uofthacks/06.jpg';
 import uofthacks07 from '../assets/hackathons/uofthacks/07.jpg';
 import uofthacks08 from '../assets/hackathons/uofthacks/08.jpg';
 
-// Hack AI x Stan
+// HackAI 2.0
 import stan01 from '../assets/hackathons/stanhackathon/01.jpg';
 import stan02 from '../assets/hackathons/stanhackathon/02.jpg';
 import stan03 from '../assets/hackathons/stanhackathon/03.jpg';
@@ -146,7 +146,7 @@ import stupid08 from '../assets/hackathons/stupidideashackathon/08.jpg';
 
 // `date` / `dateEnd` are the weekend each one actually ran, checked against
 // the organisers' own pages (Devpost, the event sites) rather than guessed
-// from the order. Hack AI x Stan is the exception — it has no public
+// from the order. HackAI 2.0 is the exception — it has no public
 // listing, so its dates are Jack's own. Hack The Future carries
 // one day rather than a span: it ran over two weeks, and the date is the
 // pitch at the Google office, which is the day it reads as.
@@ -179,7 +179,7 @@ const hackathons = [
   {
     id: 3,
     number: 3,
-    name: 'Hack AI x Stan',
+    name: 'HackAI 2.0',
     date: '2026-01-23',
     dateEnd: '2026-01-25',
     highlight: [
