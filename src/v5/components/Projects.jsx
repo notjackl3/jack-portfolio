@@ -24,22 +24,14 @@ const Projects = () => {
   const pointer = useRef(null);
   const listRef = useRef(null);
 
-  // The preview belongs to the title, not the whole row. `.proj-name` is a
-  // stretched flex item, so measure the text itself and allow a little
-  // slack past the end of it.
+  // The preview belongs to the whole row, from the name across to the note.
   //
   // An open row answers for itself — the description is right there — so the
   // screenshot only stands in for rows that are still shut. Read the state
   // off the DOM rather than from `openId`: this runs from a scroll handler
   // that closes over the first render.
-  const idNearName = (row, x) => {
+  const idInRow = (row) => {
     if (!row || row.dataset.open === 'true') return null;
-    const name = row.querySelector('.proj-name');
-    if (!name) return null;
-    const range = document.createRange();
-    range.selectNodeContents(name);
-    const box = range.getBoundingClientRect();
-    if (x > box.right + 28) return null;
     return Number(row.dataset.id);
   };
 
@@ -49,7 +41,7 @@ const Projects = () => {
     const at = pointer.current;
     if (!at) return;
     const row = document.elementFromPoint(at.x, at.y)?.closest?.('.proj');
-    setPreviewId(idNearName(row, at.x));
+    setPreviewId(idInRow(row));
   }, []);
 
   useEffect(() => {
@@ -59,7 +51,7 @@ const Projects = () => {
 
   const onPointerMove = (e) => {
     pointer.current = { x: e.clientX, y: e.clientY };
-    const id = idNearName(e.target.closest?.('.proj'), e.clientX);
+    const id = idInRow(e.target.closest?.('.proj'));
     setPreviewId((prev) => (prev === id ? prev : id));
   };
 
