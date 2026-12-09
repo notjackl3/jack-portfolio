@@ -51,13 +51,16 @@ const badge = (award) => {
   return [...new Set(marks)].join(' ');
 };
 
+// The ones Jack ran rather than competed in say so in the row itself.
+const named = (h) => (h.organized ? `${h.name} (organized)` : h.name);
+
 const Streak = () => {
   const streak = useMemo(
     () =>
       hackathons.map((h) => ({
         key: `h-${h.id}`,
         id: `h-${h.id}`,
-        title: h.name,
+        title: named(h),
         aside: badge(h.award),
         // The wording itself, for the tooltip and for a screen reader —
         // an emoji on its own doesn't say what was won.
@@ -75,7 +78,7 @@ const Streak = () => {
       hackathonPosts.map((entry) => ({
         key: entry.slug,
         id: `b-${entry.slug}`,
-        title: entry.name,
+        title: named(entry),
         aside: badge(entry.award),
         asideLabel: entry.award ? lowerLabel(plain(entry.award)) : undefined,
         meta: when(entry.date, entry.dateEnd),

@@ -278,6 +278,7 @@ const hackathons = [
     id: 11,
     number: 11,
     name: 'GenAI Genesis',
+    organized: true,
     date: '2026-03-13',
     dateEnd: '2026-03-15',
     highlight: [
@@ -324,6 +325,7 @@ const hackathons = [
     id: 15,
     number: 15,
     name: 'SOON Hackathon',
+    organized: true,
     date: '2026-05-08',
     dateEnd: '2026-05-10',
     highlight: [

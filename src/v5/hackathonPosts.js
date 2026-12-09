@@ -25,6 +25,7 @@ export const hackathonPosts = [
   {
     slug: 'soon-fall-2026-mansion',
     name: 'SOON Fall 2026',
+    organized: true,
     date: '2026-10-23',
     dateEnd: '2026-10-25',
     images: [
