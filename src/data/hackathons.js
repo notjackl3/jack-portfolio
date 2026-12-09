@@ -338,7 +338,7 @@ const hackathons = [
     id: 15,
     number: 15,
     name: 'SOON Spring 2026',
-    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7446915216962932736/',
+    linkedin: 'https://lnkd.in/p/gPgu3KNW',
     organized: true,
     date: '2026-05-08',
     dateEnd: '2026-05-10',
