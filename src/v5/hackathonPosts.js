@@ -68,6 +68,28 @@ export const hackathonPosts = [
       'If we could pull these off, from scratch, in 8 months, I\'m excited to see what we will be able to accomplish in 1, 2 years ahead. Make sure to follow SOON to see our journey!',
     ],
   },
+  // The same LinkedIn post as blog.js's the-foundry-water entry.
+  {
+    slug: 'the-foundry-water',
+    name: 'The Foundry Vol. 1: Water Hackathon',
+    organized: true,
+    linkedin: 'https://lnkd.in/p/gm-MW6ya',
+    date: '2026-10-22',
+    images: [
+      { src: '/blog/the-foundry-water-2.webp', w: 800, h: 418 },
+      { src: '/blog/the-foundry-water-3.webp', w: 800, h: 418 },
+      { src: '/blog/the-foundry-water-4.webp', w: 800, h: 418 },
+      { src: '/blog/the-foundry-water-5.webp', w: 800, h: 418 },
+    ],
+    title: 'We brought 4 generations together for a charity hackathon, to help solve problems for millions of people around the globe! 💧',
+    body: [
+      'Last weekend, I co-hosted The Foundry Vol. I: Water, a multi-generational charity hackathon, bringing together 60 builders across all age groups to tackle real-world challenges for WaterAid Canada, our partner charity.',
+      'Thanks to the help of The AI Fellowship, Toronto Metropolitan University, Glacier Fresh, WaterH Inc., and SOON, we were able to bring together 4 different generations to collaborate in teams, combining different experiences to solve ongoing global problems.',
+      'Every project was impressive in its own way, and some will have the opportunity to pitch further to WaterAid. Our mission is to use technology to help directly impact millions of people around the globe for good.',
+      'After attending and organizing so many hackathons, 22 this year, this one made me realize that hackathons don\'t always have to be about winning prizes or building startups. In the right hands, hackathons can change lives.',
+      'Can\'t wait to work with more charities in the future!',
+    ],
+  },
   {
     slug: 'hack-the-north',
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7507784710731776000/',
