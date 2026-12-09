@@ -27,7 +27,7 @@ export const experiences = [
   {
     id: 23,
     company: "The Energy Bridge",
-    position: "Founding Software Engineer",
+    position: "Software Engineer Intern",
     type: "swe",
     duration: "May 2026 - Present",
     description: "⚡ Contract, connect energy professionals across Europe"
