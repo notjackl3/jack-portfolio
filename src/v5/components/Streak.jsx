@@ -51,8 +51,12 @@ const badge = (award) => {
   return [...new Set(marks)].join(' ');
 };
 
-// The ones Jack ran rather than competed in say so in the row itself.
-const named = (h) => (h.organized ? `${h.name} (organized)` : h.name);
+// The ones Jack ran rather than competed in carry a mark of their own, in
+// the same slot as a medal or trophy.
+const mark = (h) => [h.organized ? '\u{1F6E0}\u{FE0F}' : null, badge(h.award)].filter(Boolean).join(' ') || null;
+const markLabel = (h) =>
+  [h.organized ? 'organized' : null, h.award ? lowerLabel(plain(h.award)) : null].filter(Boolean).join(', ') ||
+  undefined;
 
 const Streak = () => {
   const streak = useMemo(
@@ -60,15 +64,16 @@ const Streak = () => {
       hackathons.map((h) => ({
         key: `h-${h.id}`,
         id: `h-${h.id}`,
-        title: named(h),
-        aside: badge(h.award),
+        title: h.name,
+        aside: mark(h),
         // The wording itself, for the tooltip and for a screen reader —
         // an emoji on its own doesn't say what was won.
-        asideLabel: h.award ? lowerLabel(plain(h.award)) : undefined,
+        asideLabel: markLabel(h),
         meta: when(h.date, h.dateEnd),
         // `highlight` has a stray empty slot in the source data — drop blanks.
         body: (h.highlight || []).filter(Boolean),
         images: h.images || [],
+        linkedin: h.linkedin,
       })),
     []
   );
@@ -78,12 +83,13 @@ const Streak = () => {
       hackathonPosts.map((entry) => ({
         key: entry.slug,
         id: `b-${entry.slug}`,
-        title: named(entry),
-        aside: badge(entry.award),
-        asideLabel: entry.award ? lowerLabel(plain(entry.award)) : undefined,
+        title: entry.name,
+        aside: mark(entry),
+        asideLabel: markLabel(entry),
         meta: when(entry.date, entry.dateEnd),
         body: entry.body,
         images: entry.images,
+        linkedin: entry.linkedin,
       })),
     []
   );

@@ -13,6 +13,7 @@
 export const blog = [
   {
     slug: 'soon-fall-2026-recap',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7522877370039627776/',
     date: '2026-11-02',
     category: 'organizing',
     images: [
@@ -26,6 +27,7 @@ export const blog = [
   },
   {
     slug: 'the-foundry-water',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7519128047879499776/',
     date: '2026-10-22',
     category: 'organizing',
     images: [
@@ -45,6 +47,7 @@ export const blog = [
   },
   {
     slug: 'agiv-cottage-retreat',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7501627886102077440/',
     date: '2026-09-04',
     category: 'event',
     images: [
@@ -63,6 +66,7 @@ export const blog = [
   },
   {
     slug: 'toronto-tech-week',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7467253787452321793/',
     date: '2026-06-01',
     category: 'event',
     images: [
@@ -91,6 +95,7 @@ export const blog = [
     // so the hackathon he organized is under 'organizing' here too. The
     // title is lifted from that write-up's opening line.
     slug: 'genai-genesis',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7439300118400573440/',
     date: '2026-03-15',
     category: 'organizing',
     images: [
@@ -107,6 +112,7 @@ export const blog = [
   },
   {
     slug: 'amazon-fulfillment-centre',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7427809164078387200/',
     date: '2026-02-12',
     category: 'office',
     images: [
@@ -135,6 +141,7 @@ export const blog = [
   },
   {
     slug: 'shopify-office-tour',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7405373987318562816/',
     date: '2025-12-12',
     category: 'office',
     images: [
@@ -153,6 +160,7 @@ export const blog = [
   },
   {
     slug: 'deloitte-office',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7400929634634215424/',
     date: '2025-11-30',
     category: 'office',
     images: [
@@ -169,6 +177,7 @@ export const blog = [
   },
   {
     slug: 'google-devfest',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7396220183557787648/',
     date: '2025-11-17',
     category: 'event',
     images: [
@@ -186,6 +195,7 @@ export const blog = [
   },
   {
     slug: 'emberhacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7390090745740918784/',
     date: '2025-10-31',
     category: 'organizing',
     images: [
@@ -204,6 +214,7 @@ export const blog = [
   },
   {
     slug: 'google-office',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7386400624839516160/',
     date: '2025-10-21',
     category: 'office',
     images: [
@@ -222,6 +233,7 @@ export const blog = [
   },
   {
     slug: 'aws-summit',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7370834284124803072/',
     date: '2025-09-08',
     category: 'event',
     images: [
@@ -241,6 +253,7 @@ export const blog = [
   },
   {
     slug: 'codequest-orientation',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7368613700087267329/',
     date: '2025-09-02',
     category: 'organizing',
     images: [
@@ -258,6 +271,7 @@ export const blog = [
   },
   {
     slug: 'microsoft-headquarters',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7367732905768329217/',
     date: '2025-08-31',
     category: 'office',
     images: [

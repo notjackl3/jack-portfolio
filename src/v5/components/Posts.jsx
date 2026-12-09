@@ -104,6 +104,20 @@ const Posts = ({ entries, variant }) => {
                       view {photos.length} pictures
                     </button>
                   ) : null}
+                  {entry.linkedin ? (
+                    <a
+                      className="photos-btn"
+                      href={entry.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                        <path d="M14 5h5v5M19 5l-8 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
+                      view on linkedin
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </div>

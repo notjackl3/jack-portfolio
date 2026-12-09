@@ -155,6 +155,7 @@ const hackathons = [
     id: 1,
     number: 1,
     name: 'DeltaHacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7416477621372489728/',
     date: '2026-01-10',
     dateEnd: '2026-01-11',
     highlight: [
@@ -167,6 +168,7 @@ const hackathons = [
     id: 2,
     number: 2,
     name: 'UofTHacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7419010748670013440/',
     date: '2026-01-16',
     dateEnd: '2026-01-18',
     award: 'Best use of Backboard.IO + Best .tech domain',
@@ -180,6 +182,7 @@ const hackathons = [
     id: 3,
     number: 3,
     name: 'HackAI 2.0',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7421607926257111040/',
     date: '2026-01-23',
     dateEnd: '2026-01-25',
     highlight: [
@@ -192,6 +195,7 @@ const hackathons = [
     id: 4,
     number: 4,
     name: 'UTRA Hacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7424089263199117312/',
     date: '2026-01-31',
     dateEnd: '2026-02-01',
     award: 'Best use of ElevenLabs',
@@ -205,6 +209,7 @@ const hackathons = [
     id: 5,
     number: 5,
     name: 'QHacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7426663712339656704/',
     date: '2026-02-06',
     dateEnd: '2026-02-08',
     award: 'City of Kingston Challenge Winner',
@@ -218,6 +223,7 @@ const hackathons = [
     id: 6,
     number: 6,
     name: 'AI Agents Voice Hackathon',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7429165654810857472/',
     date: '2026-02-14',
     highlight: [
       'Fully online. No venue, no free food, no random 3AM talks, just me sitting in the Toronto Public Library with Discord open. I am being so real, I don\'t like online hackathons. We still built Composium, an app where you sing and musical beats play along to back you up. I handled the GitHub tickets, the audio pipelines, and converting voices into ABC notes and then into instruments.',
@@ -229,6 +235,7 @@ const hackathons = [
     id: 7,
     number: 7,
     name: 'SmileHacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7431699562186133504/',
     date: '2026-02-21',
     award: '3rd Place + Best Photo/Video',
     highlight: [
@@ -241,6 +248,7 @@ const hackathons = [
     id: 8,
     number: 8,
     name: 'DeerHacks V',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7434236337613975553/',
     date: '2026-02-27',
     dateEnd: '2026-03-01',
     highlight: [
@@ -253,6 +261,7 @@ const hackathons = [
     id: 9,
     number: 9,
     name: 'Hack Canada',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7436757875307405312/',
     date: '2026-03-06',
     dateEnd: '2026-03-08',
     award: 'Google AI Challenge Winner',
@@ -266,6 +275,7 @@ const hackathons = [
     id: 10,
     number: 10,
     name: 'Hack The Future',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7438240838889025536/',
     date: '2026-03-12',
     award: '1st Place',
     highlight: [
@@ -278,6 +288,7 @@ const hackathons = [
     id: 11,
     number: 11,
     name: 'GenAI Genesis',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7439300118400573440/',
     organized: true,
     date: '2026-03-13',
     dateEnd: '2026-03-15',
@@ -291,6 +302,7 @@ const hackathons = [
     id: 12,
     number: 12,
     name: 'Hack The Globe',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7441831633143582720/',
     date: '2026-03-21',
     dateEnd: '2026-03-22',
     highlight: [
@@ -313,6 +325,7 @@ const hackathons = [
     id: 14,
     number: 14,
     name: 'Stupid Ideas Hackathon',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7444368031524388864/',
     date: '2026-03-28',
     award: 'Best 2016 Project',
     highlight: [
@@ -325,6 +338,7 @@ const hackathons = [
     id: 15,
     number: 15,
     name: 'SOON Spring 2026',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7446915216962932736/',
     organized: true,
     date: '2026-05-08',
     dateEnd: '2026-05-10',

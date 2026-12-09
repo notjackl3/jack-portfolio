@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MODES, PALETTES } from './Backdrop';
-import { POINTERS } from './Cursor';
 import { NOTE_STYLES } from './Notes';
 import { HANDS } from '../hands';
 
-// Panel for trying backgrounds and pointer designs. Toggle with the fx
+// Panel for trying backgrounds and note styles. Toggle with the fx
 // button or the ` key; Esc closes it and hands focus back to the button.
 const Group = ({ title, items, value, onPick, second }) => (
   <div className="fx-group" role="group" aria-label={title}>
@@ -28,7 +27,6 @@ const Group = ({ title, items, value, onPick, second }) => (
 const FxPanel = ({
   mode, onChange,
   palette, onPalette,
-  pointer, onPointer,
   note, onNote,
   hand, onHand,
 }) => {
@@ -63,7 +61,6 @@ const FxPanel = ({
           {mode === 'glow' ? (
             <Group title="colour" items={PALETTES} value={palette} onPick={onPalette} second />
           ) : null}
-          <Group title="pointer" items={POINTERS} value={pointer} onPick={onPointer} second />
           <Group title="note" items={NOTE_STYLES} value={note} onPick={onNote} second />
           {/* `plain` sets the note in the site's own typeface, and `off`
               has no note to set, so neither has a hand to pick. */}

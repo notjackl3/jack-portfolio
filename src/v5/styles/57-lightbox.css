@@ -26,6 +26,10 @@
 .post-para:has(+ .photos-btn),
 .post-list:has(+ .photos-btn) { margin-bottom: 0; }
 
+/* The same button as a link out to the LinkedIn post the words came from. */
+a.photos-btn { text-decoration: none; }
+.photos-btn + .photos-btn { margin-left: 8px; }
+
 .photos-btn svg { flex: none; color: var(--faint); transition: color var(--t) var(--ease); }
 
 .photos-btn:hover {

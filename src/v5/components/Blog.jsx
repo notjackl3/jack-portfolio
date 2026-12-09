@@ -35,6 +35,7 @@ const Blog = () => {
           meta: when(entry.date),
           body: entry.body,
           images: entry.images,
+          linkedin: entry.linkedin,
         })),
     [filter]
   );

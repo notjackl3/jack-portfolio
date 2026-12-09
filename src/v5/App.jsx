@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Nav from './components/Nav';
 import Backdrop from './components/Backdrop';
 import Boot from './components/Boot';
 import Rail from './components/Rail';
 import FxPanel from './components/FxPanel';
-import Cursor, { POINTERS } from './components/Cursor';
+import Cursor from './components/Cursor';
 import { DEFAULT_HAND } from './hands';
 import Home from './components/Home';
 import Projects from './components/Projects';
@@ -64,13 +64,6 @@ function App() {
   const [activeTab, setActiveTab] = useState(readHash);
   const [fx, setFx] = useState(() => readStored('v5-fx', 'none'));
   const [palette, setPalette] = useState(() => readStored('v5-palette', 'sunrise'));
-  // `invert` and `dot` were dropped from the roster, and anyone who picked
-  // one still has it in storage. An unknown id matches no CSS at all, so it
-  // would restore as a pointer that draws nothing — fall back instead.
-  const [pointer, setPointer] = useState(() => {
-    const stored = readStored('v5-pointer', 'ring');
-    return POINTERS.some((p) => p.id === stored) ? stored : 'ring';
-  });
   const [noteStyle, setNoteStyle] = useState(() => readStored('v5-note', 'napkin'));
   const [hand, setHand] = useState(() => readStored('v5-hand', DEFAULT_HAND));
 
@@ -91,15 +84,6 @@ function App() {
     setPalette(next);
     store('v5-palette', next);
   };
-
-  // Also how a shape is taken out of the box: choosing a design and picking
-  // one up are the same move, so they are the same path. Whatever was in
-  // your hand goes back — the box works that out for itself from the fact
-  // that it is now loose, which is why there is no separate drop control.
-  const changePointer = useCallback((next) => {
-    setPointer(next);
-    store('v5-pointer', next);
-  }, []);
 
   const changeNote = (next) => {
     setNoteStyle(next);
@@ -157,7 +141,7 @@ function App() {
     <div className="v5">
       <Boot />
       <Backdrop mode={fx} palette={palette} />
-      <Cursor mode={pointer} />
+      <Cursor mode="ring" />
       <Nav
         tabs={TABS}
         activeTab={FOLDED[activeTab] || activeTab}
@@ -187,8 +171,6 @@ function App() {
         onChange={changeFx}
         palette={palette}
         onPalette={changePalette}
-        pointer={pointer}
-        onPointer={changePointer}
         note={noteStyle}
         onNote={changeNote}
         hand={hand}

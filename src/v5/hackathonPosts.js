@@ -22,16 +22,22 @@
 // Newest first. The streak above it runs oldest first, because it is one
 // story told in order; these are separate weekends, so the latest leads.
 export const hackathonPosts = [
-  // No write-up yet, and no exact dates: the body is the line from the Stan
-  // role in experiences.js, which is where the event is otherwise recorded.
+  // From Jack's LinkedIn announcement; the tagging paragraph is cut.
   {
     slug: 'hackai-3',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7526646904034856960/',
     name: 'HackAI 3.0',
     organized: true,
-    body: ['Drove marketing, gathered talent, and gave out $25,000 in prizes.'],
+    date: '2026-12-04',
+    title: 'We are giving out $25K cash prize at a hackathon! 1st place takes home $20K 💰💰',
+    body: [
+      'I competed for the same $20K, 9 months ago. Now I\'m coming back on behalf of SOON to collaborate with Stan and organize their hackathon this December 4th.',
+      'I didn’t win back then, but it was an unforgettable experience, felt like I was competing in a MrBeast video. After 2 successful private mansion hackathon with SOON, now, I’m excited to bring what I’ve learned back to Stan and help create the hackathon with the craziest prize pool ever.',
+    ],
   },
   {
     slug: 'soon-fall-2026-mansion',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7523028755087450113/',
     name: 'SOON Fall 2026',
     organized: true,
     date: '2026-10-23',
@@ -64,6 +70,7 @@ export const hackathonPosts = [
   },
   {
     slug: 'hack-the-north',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7507784710731776000/',
     name: 'Hack the North',
     award: 'Sentry prize track',
     date: '2026-09-21',
@@ -85,6 +92,7 @@ export const hackathonPosts = [
   },
   {
     slug: 'summerhacks-spark',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7492565420047245312/',
     name: 'SummerHacks',
     award: '1st Place main track + 2nd Place TECHNATION track',
     date: '2026-08-10',
@@ -106,6 +114,7 @@ export const hackathonPosts = [
   },
   {
     slug: 'hack-the-6ix-feetball',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7484955520320339970/',
     name: 'Hack the 6ix',
     award: 'ElevenLabs prize track',
     date: '2026-07-20',
@@ -126,6 +135,7 @@ export const hackathonPosts = [
   },
   {
     slug: 'genai-fund-vietnam',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7482431302948802561/',
     name: 'GenAI Fund Vietnam',
     award: 'Winner, two tracks',
     date: '2026-07-13',
@@ -143,8 +153,30 @@ export const hackathonPosts = [
       'I wish to come back to Vietnam sometime soon. I really missed out on the on-site free KFC chickens, World Cup match, and other fun activities…big thanks to GenAI Fund team for hosting this event!',
     ],
   },
+  // Both from the Toronto Tech Week post (blog.js, toronto-tech-week), which
+  // is the only write-up; the date is that post's, not the events'.
+  {
+    slug: 'nvidia-spark-hackathon',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7467253787452321793/',
+    name: 'NVIDIA Spark Hackathon',
+    date: '2026-06-01',
+    body: [
+      'On Friday night, we participated in the NVIDIA hackathon (yes, the real NVIDIA). Besides all the technical aspects, we had a chance to eat actually good food at a hackathon. Got a bit too distracted with the in-door ping pong, pool tables, arcade machines, table football, and basketball hoops (will get this for my office one day).',
+      'On Saturday and Sunday, we continued the hackathon! Let’s do more in the future SOON!',
+    ],
+  },
+  {
+    slug: 'sandcastle',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7467253787452321793/',
+    name: 'Sandcastle',
+    date: '2026-06-01',
+    body: [
+      'On Sunday, I returned to hackathons as a hacker! Super proud to see SANDBOX TORONTO built in 11 days with insanely creative concepts, an amazing venue, and good foooood. Somehow managed to win Pokemon cards for pitching about “how to rob someone” lol.',
+    ],
+  },
   {
     slug: 'bearhacks-speaker-judge',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7454514845103833089/',
     name: 'BearHacks',
     date: '2026-04-27',
     images: [
@@ -164,6 +196,7 @@ export const hackathonPosts = [
   },
   {
     slug: 'goonhacks-lebron',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7393698303240089600/',
     name: 'GoOnHacks',
     award: 'Best pitch',
     date: '2025-11-10',
@@ -183,8 +216,30 @@ export const hackathonPosts = [
       'Huge thanks to everyone who made GoOnHacks such a blast (literally) - can’t wait to come back next year for round two! Woohoo!',
     ],
   },
+  // The same LinkedIn post as blog.js's emberhacks entry.
+  {
+    slug: 'emberhacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7390090745740918784/',
+    name: 'EmberHacks',
+    organized: true,
+    date: '2025-10-31',
+    images: [
+      { src: '/blog/emberhacks-2.webp', w: 800, h: 800 },
+      { src: '/blog/emberhacks-3.webp', w: 800, h: 800 },
+      { src: '/blog/emberhacks-4.webp', w: 800, h: 800 },
+      { src: '/blog/emberhacks-5.webp', w: 800, h: 800 },
+    ],
+    title: 'Organized my first hackathon and it was fire! 🔥',
+    body: [
+      'Last weekend, we hosted EmberHacks, University of Toronto Society for Algorithmic Modelling’s first-ever hackathon which lasted for 36 hours! Our mission was to bring UofT students together to build projects around the theme of Education, and with over 120+ hackers signed-up and countless inspiring submissions.',
+      'Our judges ranged from software developers to professors, and several projects even caught the attention of faculty members, some may soon be implemented in real courses! Teams built amazing tools like an integrated VS plugin, accessibility apps for those with dyslexia, and platforms connecting courses’ knowledge to help students visualize their educational path ways.',
+      'The hackers’ hard work was paid off with awesome prizes, from airpods and headphones to gaming mice and more! We even hosted a cup-stacking challenge, and the winner of cup stacking also took first place in the hackathon!',
+      'Staying overnight, meeting new friends, and watching this event coming together was an unforgettable experience. I can’t wait to do this again next year and continue building the legacy of EmberHacks. 🔥',
+    ],
+  },
   {
     slug: 'techto-hackathon',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7378418383941226498/',
     name: 'TechTO Hackathon',
     date: '2025-09-29',
     images: [
@@ -203,8 +258,28 @@ export const hackathonPosts = [
       'This was one of the fastest but most meaningful events I\'ve been part of. Thank you Samit Khalsa for hosting this event. And thank you to everyone who made it special.',
     ],
   },
+  // The line is the opening of the Hack the North 2026 write-up above.
+  {
+    slug: 'hack-the-north-2025',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7493289783503253504/',
+    name: 'Hack the North 2025',
+    date: '2025-09-12',
+    dateEnd: '2025-09-14',
+    body: [
+      'HTN 2025 was my first hackathon, I didn’t know what to do, came for the food, and ended the weekend not submitting any project.',
+    ],
+  },
+  // Workshop lead. On Jack's GitHub list, no write-up found on LinkedIn.
+  {
+    slug: 'ignition-hacks',
+    name: 'Ignition Hacks',
+    date: '2025-08-15',
+    dateEnd: '2025-08-16',
+    body: [],
+  },
   {
     slug: 'wallyhacks',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7307384623133601794/',
     name: 'WallyHacks',
     award: '2nd Place',
     date: '2025-03-17',
