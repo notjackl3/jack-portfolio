@@ -74,7 +74,8 @@ export const hackathonPosts = [
     name: 'The Foundry: Water Hackathon',
     organized: true,
     linkedin: 'https://lnkd.in/p/gm-MW6ya',
-    date: '2026-10-22',
+    // The Saturday before SOON Fall 2026, not the day the write-up went up.
+    date: '2026-10-17',
     images: [
       { src: '/blog/the-foundry-water-2.webp', w: 800, h: 418 },
       { src: '/blog/the-foundry-water-3.webp', w: 800, h: 418 },
