@@ -71,7 +71,7 @@ export const hackathonPosts = [
   // The same LinkedIn post as blog.js's the-foundry-water entry.
   {
     slug: 'the-foundry-water',
-    name: 'The Foundry Vol. 1: Water Hackathon',
+    name: 'The Foundry: Water Hackathon',
     organized: true,
     linkedin: 'https://lnkd.in/p/gm-MW6ya',
     date: '2026-10-22',
