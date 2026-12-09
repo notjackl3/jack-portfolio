@@ -21,7 +21,7 @@ const Home = ({ noteStyle, hand }) => (
         <mark className="hl" style={{ '--d': '650ms' }}>University of Toronto</mark>.
       </p>
       <p>
-        i've been to 23 hackathons in 2026, 15 of them in a row. this summer i work three
+        i've been to 25 hackathons in 2026, 15 of them in a row. this summer i work three
         software jobs: the 9-5, the 5-9, and the weekend. always seeking new opportunities.
       </p>
 
