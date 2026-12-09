@@ -22,6 +22,14 @@
 // Newest first. The streak above it runs oldest first, because it is one
 // story told in order; these are separate weekends, so the latest leads.
 export const hackathonPosts = [
+  // No write-up yet, and no exact dates: the body is the line from the Stan
+  // role in experiences.js, which is where the event is otherwise recorded.
+  {
+    slug: 'hackai-3',
+    name: 'HackAI 3.0',
+    organized: true,
+    body: ['Drove marketing, gathered talent, and gave out $25,000 in prizes.'],
+  },
   {
     slug: 'soon-fall-2026-mansion',
     name: 'SOON Fall 2026',
