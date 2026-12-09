@@ -113,7 +113,7 @@ import fraser03 from '../assets/hackathons/fraserhacks/03.jpg';
 import fraser04 from '../assets/hackathons/fraserhacks/04.jpg';
 import fraser05 from '../assets/hackathons/fraserhacks/05.jpg';
 
-// SOON Hackathon
+// SOON Spring 2026
 import soon01 from '../assets/hackathons/soonhackathon/01.jpg';
 import soon02 from '../assets/hackathons/soonhackathon/02.jpg';
 import soon03 from '../assets/hackathons/soonhackathon/03.jpg';
@@ -324,7 +324,7 @@ const hackathons = [
   {
     id: 15,
     number: 15,
-    name: 'SOON Hackathon',
+    name: 'SOON Spring 2026',
     organized: true,
     date: '2026-05-08',
     dateEnd: '2026-05-10',
